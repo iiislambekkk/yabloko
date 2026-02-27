@@ -1,45 +1,366 @@
-#root {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 2rem;
-	text-align: center;
+/* src/App.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.logo {
-	height: 6em;
-	padding: 1.5em;
-	will-change: filter;
-	transition: filter 300ms;
-}
-.logo:hover {
-	filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-	filter: drop-shadow(0 0 2em #61dafbaa);
-}
-.logo.cloudflare:hover {
-	filter: drop-shadow(0 0 2em #f6821faa);
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8f5e9 0%, #fff9e6 100%);
+    color: #2c1810;
+    line-height: 1.6;
 }
 
-@keyframes logo-spin {
-	from {
-		transform: rotate(0deg);
-	}
-	to {
-		transform: rotate(360deg);
-	}
+.apple-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	a:nth-of-type(2) .logo {
-		animation: logo-spin infinite 20s linear;
-	}
+/* Header */
+.apple-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(220, 120, 70, 0.1);
 }
 
-.card {
-	padding: 2em;
+.apple-title {
+    font-size: 3rem;
+    color: #b45f3a;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
 }
 
-.read-the-docs {
-	color: #888;
+.apple-subtitle {
+    font-size: 1.2rem;
+    color: #8b4e2d;
+}
+
+/* Hero Section */
+.apple-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(220, 120, 70, 0.15);
+}
+
+.hero-content h2 {
+    font-size: 2rem;
+    color: #b45f3a;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #4a2e1e;
+    margin-bottom: 30px;
+}
+
+.fact-button {
+    background: #b45f3a;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(180, 95, 58, 0.3);
+}
+
+.fact-button:hover {
+    background: #9a4f2f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(180, 95, 58, 0.4);
+}
+
+.fact-display {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fff2e0;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    color: #b45f3a;
+    animation: fadeIn 0.5s;
+}
+
+.giant-apple {
+    font-size: 12rem;
+    text-align: center;
+    display: block;
+    filter: drop-shadow(0 20px 20px rgba(0,0,0,0.1));
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Grid Section */
+.section-title {
+    font-size: 2.2rem;
+    color: #b45f3a;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.section-title:after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #f9d56e, #b45f3a);
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.apple-card {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+}
+
+.apple-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(180, 95, 58, 0.2);
+    border-color: #f9d56e;
+}
+
+.apple-card.selected {
+    border-color: #b45f3a;
+    background: #fff2e0;
+}
+
+.apple-emoji {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.apple-card h3 {
+    font-size: 1.5rem;
+    color: #2c1810;
+    margin-bottom: 10px;
+}
+
+.apple-color {
+    color: #8b4e2d;
+    margin-bottom: 15px;
+}
+
+.apple-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.tag {
+    background: #f9d56e;
+    color: #2c1810;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Details Section */
+.apple-details {
+    margin-bottom: 60px;
+}
+
+.details-card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #b45f3a;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.close-button:hover {
+    background: #f9d56e;
+}
+
+.details-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.details-emoji {
+    font-size: 8rem;
+    text-align: center;
+}
+
+.details-info h3 {
+    font-size: 2rem;
+    color: #b45f3a;
+    margin-bottom: 20px;
+}
+
+.details-info dl {
+    display: grid;
+    gap: 15px;
+}
+
+.details-info dt {
+    font-weight: 600;
+    color: #2c1810;
+    font-size: 1.1rem;
+}
+
+.details-info dd {
+    color: #8b4e2d;
+    font-size: 1.1rem;
+    margin-left: 20px;
+}
+
+/* Benefits Section */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.benefit-card {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(180, 95, 58, 0.15);
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.benefit-card h3 {
+    color: #b45f3a;
+    margin-bottom: 10px;
+}
+
+/* Recipes Section */
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.recipe-card {
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.recipe-card:hover {
+    transform: rotate(1deg);
+    box-shadow: 0 20px 40px rgba(180, 95, 58, 0.15);
+}
+
+.recipe-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.recipe-card h3 {
+    color: #b45f3a;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.apple-footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 40px;
+    color: #b45f3a;
+}
+
+.footer-small {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .apple-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .giant-apple {
+        font-size: 8rem;
+    }
+
+    .details-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .apple-title {
+        font-size: 2rem;
+    }
 }
